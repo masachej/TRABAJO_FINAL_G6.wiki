@@ -328,6 +328,64 @@ Guardamos el dataframe generado en un archivo "Csv"
 #Dataframe final en CSV
 dfu.to_csv('Restaurant.csv', index=False)`
 ```
+**Visualización con Matplotlib - Gráfico de Barras**
+
+Esta gráfica nos muestra el nivel de riesgo de seguridad alimentarias como un totalizado de todos los restaurantes inspeccionados.
+``` python
+# Visualizaciones en Matplotlib
+from matplotlib import pyplot as plt
+import seaborn as sns
+dfu.groupby('risk_category').size().plot(kind='barh', color=sns.palettes.mpl_palette('Dark2'))
+plt.gca().spines[['top', 'right',]].set_visible(False)
+```
+<img width="491" alt="image" src="https://github.com/masachej/TRABAJO_FINAL_G6/assets/166836763/9b792110-f80e-4f94-9745-ecc43153d40a">
+
+
+
+
+**Visualización con Bokeh - Barras Horizontales**
+
+Esta grafica de histograma nos muestra el total del tipo de inpecciones realizadas a los restaurantes de San Francisco CA
+
+```python
+import pandas as pd
+from bokeh.plotting import figure, show
+from bokeh.io import output_notebook
+from bokeh.transform import factor_cmap
+from bokeh.palettes import Dark2_5 as palette
+from bokeh.models import ColumnDataSource
+# Activar la salida de Bokeh en el notebook
+output_notebook()
+# dfu = archivo unido
+# Agrupar por la columna 'risk_category' y contar
+grouped_data = dfu.groupby('inspection_type').size().reset_index(name='counts')
+grouped_data = grouped_data.sort_values('counts', ascending=True)
+# Convertir los datos a un ColumnDataSource
+source = ColumnDataSource(grouped_data)
+# Crear la lista de categorías ordenadas
+categories = grouped_data['inspection_type'].tolist()
+# Crear la visualización de barras horizontales
+p1 = figure(y_range=categories, height=300, width=400, title="Inspection types",
+           x_axis_label='Counts', y_axis_label='Inspection', toolbar_location=None)
+# Agregar las barras al gráfico
+p1.hbar(y='inspection_type', right='counts', height=0.4, source=source, 
+       color=factor_cmap('inspection_type', palette=palette, factors=categories))
+# Eliminar las líneas de la parte superior y derecha
+p1.outline_line_color = None
+p1.ygrid.grid_line_color = None
+p1.xgrid.grid_line_color = None
+# Mostrar el gráfico
+show(p1)
+```
+<img width="307" alt="image" src="https://github.com/masachej/TRABAJO_FINAL_G6/assets/166836763/b010c6a4-7586-466e-b0c2-37b2f569a7e2">
+
+
+
+**Visualizaciones con Pygwalker **
+
+Esta gráfica nos muestra el nivel de riesgo de seguridad alimentarias como un totalizado de todos los restaurantes inspeccionados de San Francisco CA
+
+![Imagen de WhatsApp 2024-05-25 a las 18 59 02_ef416b78](https://github.com/masachej/TRABAJO_FINAL_G6/assets/166836763/a3df2fcd-0229-4763-ba57-241e4036b4ee)
 
 
 # 5. Conclusiones

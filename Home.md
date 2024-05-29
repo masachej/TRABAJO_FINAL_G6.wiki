@@ -1,5 +1,5 @@
 Integrantes:
-Edwin machado
+Edwin Machado
 Jose Masache
 Raul Guevara
 

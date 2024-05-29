@@ -1,3 +1,9 @@
+Integrantes:
+Edwin machado
+Jose Masache
+Raul Guevara
+
+
 # 1. Introducción
 
 En el presente trabajo se generó una aplicación de inteligencia artificial utilizando librerías de software libre y herramientas colaborativas. El proyecto se fundamenta en el uso de dos conjuntos de datos de diferente tipo: un archivo CSV llamado "Restaurant_Scores_-_LIVES_Standard" y un archivo de tipo SQLite llamado "sfscores.sqlite". Estos archivos corresponden a inspecciones sanitarias en restaurantes de la ciudad de San Francisco, California.
